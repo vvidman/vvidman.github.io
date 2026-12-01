@@ -14,6 +14,23 @@ image: /assets/images/infographics/generator-pipeline-to-github-pages-square.png
 og_image: /assets/images/infographics/generator-pipeline-to-github-pages-og.png
 ---
 
+:::section takeaways
+:::lang en
+- The generator is one command, one pass and deterministic output: read config, parse the DSL, render, write to `docs/`.
+- GitHub Pages serves the committed `docs/` folder directly, so no CI/CD or build server is needed.
+- The `slug` field decides the output path, so the URL structure is explicit and author-controlled.
+- The local preview serves exactly what GitHub Pages will: what you see locally is what ships.
+- Publishing manually is deliberate: the friction is the review step, so every change is checked on desktop and mobile before the push.
+:::lang
+:::lang hu
+- A generátor egyetlen parancs, egyetlen menet és determinisztikus kimenet: konfiguráció beolvasása, DSL parse, render, írás a `docs/` mappába.
+- A GitHub Pages közvetlenül a commitolt `docs/` mappát szolgálja ki, ezért nincs szükség CI/CD-re vagy build szerverre.
+- A `slug` mező határozza meg a kimeneti útvonalat, így az URL struktúra explicit és szerző által kontrollált.
+- A lokális preview pontosan azt szolgálja ki, amit a GitHub Pages fog: amit lokálisan látsz, az kerül ki élesbe.
+- A kézi publikálás szándékos: a súrlódás maga az ellenőrzési lépés, ezért minden változtatást push előtt asztalon és mobilon is átnézek.
+:::lang
+:::section
+
 :::section title
 :::lang en
 > No CI/CD. No build server. A local command, a docs/ folder, and a git push. Here's the full picture.
