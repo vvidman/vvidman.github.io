@@ -70,8 +70,8 @@ d.setAttribute('data-lang',l);d.setAttribute('lang',l);d.setAttribute('data-them
 <p class="post-lead"><span data-l="en">What I learned by wiring together LlamaSharp, Microsoft.Extensions.AI, and Semantic Kernel — and why the documentation does not tell the whole story.</span><span data-l="hu">Amit a LlamaSharp, a Microsoft.Extensions.AI és a Semantic Kernel összekötésével tanultam — és miért nem mond el mindent a dokumentáció.</span></p>
 <p class="post-meta">2026-05-10 · <span data-l="en">5 min read</span><span data-l="hu">4 perc olvasás</span> · EN / HU</p>
 </header>
-<aside class="takeaways" aria-label="Key takeaways">
-<p class="takeaways-label"><span data-l="en">Key takeaways</span><span data-l="hu">Főbb tanulságok</span></p>
+<aside class="takeaways" aria-labelledby="takeaways-label">
+<p class="takeaways-label" id="takeaways-label"><span data-l="en">Key takeaways</span><span data-l="hu">Főbb tanulságok</span></p>
 <div data-l="en"><ul>
 <li>The stack has three separate layers: <code>IChatClient</code> abstracts the provider, Semantic Kernel is the agent framework, LlamaSharp runs the model locally.</li>
 <li>Documentation describes the happy path: a non-existent <code>LLamaSharpChatClient</code> and a failing <code>AddKernel()</code> registration only surfaced when running the code.</li>

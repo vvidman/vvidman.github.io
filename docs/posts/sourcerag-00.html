@@ -70,8 +70,8 @@ d.setAttribute('data-lang',l);d.setAttribute('lang',l);d.setAttribute('data-them
 <p class="post-lead"><span data-l="en">I designed a system to make a 2M+ line on-premise legacy codebase queryable by any AI tool. It was presented, never implemented. Here is the design — and the question it left open.</span><span data-l="hu">Terveztem egy rendszert, amellyel egy 2M+ soros, on-premise legacy kódbázis bármely AI eszközzel lekérdezhetővé válik. Bemutatták, de soha nem valósult meg. Íme a terv — és a kérdés, amelyet nyitva hagyott.</span></p>
 <p class="post-meta">2026-04-13 · <span data-l="en">4 min read</span><span data-l="hu">3 perc olvasás</span> · EN / HU</p>
 </header>
-<aside class="takeaways" aria-label="Key takeaways">
-<p class="takeaways-label"><span data-l="en">Key takeaways</span><span data-l="hu">Főbb tanulságok</span></p>
+<aside class="takeaways" aria-labelledby="takeaways-label">
+<p class="takeaways-label" id="takeaways-label"><span data-l="en">Key takeaways</span><span data-l="hu">Főbb tanulságok</span></p>
 <div data-l="en"><ul>
 <li>An on-premise legacy codebase can't be queried by an AI tool without explicit retrieval infrastructure, and the solution had to be tool-agnostic.</li>
 <li>CaKB had three responsibilities: a build-triggered Indexer, storage in Qdrant plus a SQLite manifest, and a tool-agnostic Retrieval API.</li>

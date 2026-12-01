@@ -70,8 +70,8 @@ d.setAttribute('data-lang',l);d.setAttribute('lang',l);d.setAttribute('data-them
 <p class="post-lead"><span data-l="en">Why duplicate source content into a proof database when source control already tracks everything? SourceRAG uses the VCS itself as its proof store — no content duplication, full traceability.</span><span data-l="hu">Miért másoljuk a forrástartalmat egy proof adatbázisba, ha a verziókezelő már mindent követ? A SourceRAG magát a VCS-t használja proof tárként — tartalomduplikáció nélkül, teljes nyomon követhetőséggel.</span></p>
 <p class="post-meta">2026-04-15 · <span data-l="en">8 min read</span><span data-l="hu">7 perc olvasás</span> · EN / HU</p>
 </header>
-<aside class="takeaways" aria-label="Key takeaways">
-<p class="takeaways-label"><span data-l="en">Key takeaways</span><span data-l="hu">Főbb tanulságok</span></p>
+<aside class="takeaways" aria-labelledby="takeaways-label">
+<p class="takeaways-label" id="takeaways-label"><span data-l="en">Key takeaways</span><span data-l="hu">Főbb tanulságok</span></p>
 <div data-l="en"><ul>
 <li>A traditional RAG proof database is a derived copy that drifts from the repository the moment someone pushes a commit.</li>
 <li>SourceRAG uses the VCS itself as the proof store: no source content is stored outside the repository.</li>
@@ -81,7 +81,7 @@ d.setAttribute('data-lang',l);d.setAttribute('lang',l);d.setAttribute('data-them
 </ul>
 </div>
 <div data-l="hu"><ul>
-<li>A hagyományos RAG proof adatbázisa egy leszármaztatott másolat, amely attól a pillanattól eltér a repositoryból, hogy valaki pusholunk egy commitot.</li>
+<li>A hagyományos RAG proof adatbázisa egy leszármaztatott másolat, amely attól a pillanattól eltér a repositorytól, hogy valaki pushol egy commitot.</li>
 <li>A SourceRAG magát a VCS-t használja proof tárként: semmiféle forrástartalom nem kerül a repositoryn kívülre.</li>
 <li>Minden válasz egy konkrét revízióra, annak szerzőjére és a változást magyarázó commit üzenetre vezethető vissza.</li>
 <li>A VCS (Git vagy SVN) és az embedding provider (lokális vagy API) runtime-on konfigurálható, kódmódosítás nélkül.</li>
@@ -247,7 +247,7 @@ d.setAttribute('data-lang',l);d.setAttribute('lang',l);d.setAttribute('data-them
 <li>A chunkokat embedeljük és a vektortárba írjuk</li>
 <li>Lekérdezéskor szövegcsomagok jönnek vissza — leválasztva az eredetüktől</li>
 </ol>
-<p>A proof adatbázis teszi az eredményeket auditálhatóvá. Egy találatot vissza lehet vezetni egy sorra, és az a sor megmondja, melyik fájlból származik és mikor lett indexelve. A probléma az, hogy az adatbázis egy pillanatkép — azonnal eltér a repositorytól, amint valaki pusholunk egy commitot. Inkrementális indexelés, újraszinkronizálási logika és séma-migrációk szükségesek ahhoz, hogy aktuális maradjon.</p>
+<p>A proof adatbázis teszi az eredményeket auditálhatóvá. Egy találatot vissza lehet vezetni egy sorra, és az a sor megmondja, melyik fájlból származik és mikor lett indexelve. A probléma az, hogy az adatbázis egy pillanatkép — azonnal eltér a repositorytól, amint valaki pushol egy commitot. Inkrementális indexelés, újraszinkronizálási logika és séma-migrációk szükségesek ahhoz, hogy aktuális maradjon.</p>
 <p>A tartalom maga viszont még mindig a repositoryban él. Az adatbázis egy leszármaztatott. Egy olyan dolog leszármaztatott másolatát tartjuk fenn, amely már létezik és már verziózott.</p>
 
 </section>

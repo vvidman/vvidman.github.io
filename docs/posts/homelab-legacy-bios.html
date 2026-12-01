@@ -65,8 +65,8 @@ d.setAttribute('data-lang',l);d.setAttribute('lang',l);d.setAttribute('data-them
 <p class="post-lead"><span data-l="en">Why older machines refuse to boot after a successful Linux installation, and how to fix it with Debian&#39;s classic installer.</span><span data-l="hu">Miért nem bootolnak a régebbi gépek egy sikeres Linux-telepítés után, és hogyan javítható ez a Debian klasszikus telepítőjével.</span></p>
 <p class="post-meta">2026-05-31 · <span data-l="en">6 min read</span><span data-l="hu">6 perc olvasás</span> · EN / HU</p>
 </header>
-<aside class="takeaways" aria-label="Key takeaways">
-<p class="takeaways-label"><span data-l="en">Key takeaways</span><span data-l="hu">Főbb tanulságok</span></p>
+<aside class="takeaways" aria-labelledby="takeaways-label">
+<p class="takeaways-label" id="takeaways-label"><span data-l="en">Key takeaways</span><span data-l="hu">Főbb tanulságok</span></p>
 <div data-l="en"><ul>
 <li>Some older BIOSes in Legacy mode don't reliably boot from a GPT disk, even though GRUB, the MBR signature and <code>bios_grub</code> all look correct.</li>
 <li>To confirm the trap, look for <code>Partition Table: gpt</code> with a 1 MB <code>bios_grub</code> partition and a valid <code>aa55</code> boot signature.</li>

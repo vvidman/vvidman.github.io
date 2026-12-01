@@ -148,6 +148,16 @@ public class PageRenderingTests : IClassFixture<SiteFixture>, IClassFixture<NoHu
     }
 
     [Fact]
+    public void Takeaways_box_is_labelled_by_its_bilingual_label()
+    {
+        // aria-labelledby makes the accessible name follow the visible language (the hidden span is skipped).
+        var html = _tk.Read("posts/tk-both.html");
+        Assert.Contains("<aside class=\"takeaways\" aria-labelledby=\"takeaways-label\">", html);
+        Assert.Contains("<p class=\"takeaways-label\" id=\"takeaways-label\">", html);
+        Assert.DoesNotContain("aria-label=\"Key takeaways\"", html);
+    }
+
+    [Fact]
     public void Takeaways_missing_hu_falls_back_to_en()
     {
         var html = _tk.Read("posts/tk-enonly.html");

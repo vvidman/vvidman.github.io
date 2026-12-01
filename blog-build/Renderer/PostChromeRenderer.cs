@@ -101,8 +101,8 @@ public static class PostChromeRenderer
             return block is null ? string.Empty : PageRenderer.EscapeTemplateLiterals(MarkdownRenderer.Render(block.Markdown));
         }
 
-        return "<aside class=\"takeaways\" aria-label=\"Key takeaways\">\n" +
-               $"<p class=\"takeaways-label\">{I18n.Label("takeaways")}</p>\n" +
+        return "<aside class=\"takeaways\" aria-labelledby=\"takeaways-label\">\n" +
+               $"<p class=\"takeaways-label\" id=\"takeaways-label\">{I18n.Label("takeaways")}</p>\n" +
                $"<div data-l=\"en\">{Block("en")}</div>\n" +
                $"<div data-l=\"hu\">{Block("hu")}</div>\n" +
                "</aside>";

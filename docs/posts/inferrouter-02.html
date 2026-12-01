@@ -72,8 +72,8 @@ d.setAttribute('data-lang',l);d.setAttribute('lang',l);d.setAttribute('data-them
 <p class="post-lead"><span data-l="en">How InferRouter decides which provider handles each request — three configurable inference strategies, the ProviderOrchestrator execution loop, and the local fallback that is always last.</span><span data-l="hu">Hogyan dönti el az InferRouter, melyik provider kezel egy kérést — három konfigurálható inferencia stratégia, a ProviderOrchestrator végrehajtási ciklusa, és a helyi fallback, amely mindig az utolsó.</span></p>
 <p class="post-meta">2026-06-03 · <span data-l="en">4 min read</span><span data-l="hu">4 perc olvasás</span> · EN / HU</p>
 </header>
-<aside class="takeaways" aria-label="Key takeaways">
-<p class="takeaways-label"><span data-l="en">Key takeaways</span><span data-l="hu">Főbb tanulságok</span></p>
+<aside class="takeaways" aria-labelledby="takeaways-label">
+<p class="takeaways-label" id="takeaways-label"><span data-l="en">Key takeaways</span><span data-l="hu">Főbb tanulságok</span></p>
 <div data-l="en"><ul>
 <li>A routing strategy only returns an ordered list of candidate providers; the execution loop handles attempts, errors, logging and rate limits.</li>
 <li>Adding a routing behaviour means implementing <code>IRoutingStrategy</code>; the orchestrator, error handling and logging stay unchanged.</li>
