@@ -13,6 +13,23 @@ image: /assets/images/infographics/inferrouter-02-square.png
 og_image: /assets/images/infographics/inferrouter-02-og.png
 ---
 
+:::section takeaways
+:::lang en
+- A routing strategy only returns an ordered list of candidate providers; the execution loop handles attempts, errors, logging and rate limits.
+- Adding a routing behaviour means implementing `IRoutingStrategy`; the orchestrator, error handling and logging stay unchanged.
+- Three strategies: ChainOfResponsibility for a clear priority, WeightedRoundRobin by daily quota, LeastUsed to avoid exhausting any quota early.
+- The execution loop skips exhausted providers, retries a server error once and skips a provider on an auth error for that request.
+- The local LlamaSharp model is a guaranteed fallback, appended after the strategy's list rather than being part of any strategy.
+:::lang
+:::lang hu
+- Az inferencia stratégia csak egy sorrendezett jelölt providerlistát ad vissza; a kísérleteket, a hibakezelést, a naplózást és a rate limitet a végrehajtási ciklus kezeli.
+- Egy új routing viselkedés az `IRoutingStrategy` implementálását jelenti; az orchestrator, a hibakezelés és a naplózás nem változik.
+- Három stratégia: ChainOfResponsibility egyértelmű prioritáshoz, WeightedRoundRobin a napi kvóta arányában, LeastUsed hogy egy kvóta se merüljön ki korán.
+- A végrehajtási ciklus kihagyja a kimerült providert, a szerver hibát egyszer újrapróbálja, auth hibánál pedig az adott kérésnél kihagyja a providert.
+- A helyi LlamaSharp modell garantált fallback: a stratégia listája után kerül hozzáfűzésre, és egyetlen stratégiának sem része.
+:::lang
+:::section
+
 :::section intro
 
 :::lang en
