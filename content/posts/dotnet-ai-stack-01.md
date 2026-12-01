@@ -13,6 +13,23 @@ image: /assets/images/infographics/dotnet-ai-stack-01-square.png
 og_image: /assets/images/infographics/dotnet-ai-stack-01-og.png
 ---
 
+:::section takeaways
+:::lang en
+- The stack has three separate layers: `IChatClient` abstracts the provider, Semantic Kernel is the agent framework, LlamaSharp runs the model locally.
+- Documentation describes the happy path: a non-existent `LLamaSharpChatClient` and a failing `AddKernel()` registration only surfaced when running the code.
+- The M.E.AI middleware pipeline declares logging, telemetry and retry once for every LLM call, like ASP.NET Core middleware.
+- Automatic function invocation lets the model trigger side effects without approval, which is why production needs HITL and guardrails.
+- Short-term memory is just a `List<ChatMessage>` passed to every call; the model sees the whole history each time.
+:::lang
+:::lang hu
+- A stacknek három különálló rétege van: az `IChatClient` elvonatkoztat a providertől, a Semantic Kernel az agent framework, a LlamaSharp pedig lokálisan futtatja a modellt.
+- A dokumentáció a happy path-et írja le: a nem létező `LLamaSharpChatClient` és a hibás `AddKernel()` regisztráció csak a kód futtatásakor derült ki.
+- Az M.E.AI middleware pipeline-ja a logginget, telemetriát és retry-t egyszer deklarálja minden LLM hívásra, akár az ASP.NET Core middleware.
+- Az automatikus function invocation miatt a modell jóváhagyás nélkül tud mellékhatásokat kiváltani, ezért production-ben HITL és guardrails kell.
+- A short-term memory csak egy `List<ChatMessage>`, amelyet minden hívásnak átadsz; a modell minden alkalommal a teljes előzményt látja.
+:::lang
+:::section
+
 :::section intro
 
 :::lang en
