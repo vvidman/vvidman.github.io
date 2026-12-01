@@ -13,6 +13,23 @@ image: /assets/images/infographics/sourcerag-01-square.png
 og_image: /assets/images/infographics/sourcerag-01-og.png
 ---
 
+:::section takeaways
+:::lang en
+- A traditional RAG proof database is a derived copy that drifts from the repository the moment someone pushes a commit.
+- SourceRAG uses the VCS itself as the proof store: no source content is stored outside the repository.
+- Every answer traces back to a specific revision, its author and the commit message explaining the change.
+- The VCS (Git or SVN) and the embedding provider (local or API) are runtime-configurable, with no code change.
+- This is a concept project: whether removing the proof store duplication makes the system simpler to operate is what the implementation will answer.
+:::lang
+:::lang hu
+- A hagyományos RAG proof adatbázisa egy leszármaztatott másolat, amely attól a pillanattól eltér a repositoryból, hogy valaki pusholunk egy commitot.
+- A SourceRAG magát a VCS-t használja proof tárként: semmiféle forrástartalom nem kerül a repositoryn kívülre.
+- Minden válasz egy konkrét revízióra, annak szerzőjére és a változást magyarázó commit üzenetre vezethető vissza.
+- A VCS (Git vagy SVN) és az embedding provider (lokális vagy API) runtime-on konfigurálható, kódmódosítás nélkül.
+- Ez egy koncepcióprojekt: az implementáció fogja megválaszolni, hogy a proof tár duplikáció eltávolítása egyszerűbben üzemeltethető rendszert ad-e.
+:::lang
+:::section
+
 :::section intro
 
 :::lang en

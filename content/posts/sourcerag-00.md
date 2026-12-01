@@ -13,6 +13,23 @@ image: /assets/images/infographics/sourcerag-00-square.png
 og_image: /assets/images/infographics/sourcerag-00-og.png
 ---
 
+:::section takeaways
+:::lang en
+- An on-premise legacy codebase can't be queried by an AI tool without explicit retrieval infrastructure, and the solution had to be tool-agnostic.
+- CaKB had three responsibilities: a build-triggered Indexer, storage in Qdrant plus a SQLite manifest, and a tool-agnostic Retrieval API.
+- A silently failing indexer that leaves a stale knowledge base is worse than no indexer at all.
+- The proof store, which guarantees the index reflects the codebase, is where most of the complexity lives.
+- Version control already knows what is indexed at which version, which raises the question of whether the proof store needs to be built at all.
+:::lang
+:::lang hu
+- Egy on-premise legacy kódbázist explicit retrieval infrastruktúra nélkül nem tud lekérdezni egyetlen AI eszköz sem, a megoldásnak pedig tool-agnosticnak kellett lennie.
+- A CaKB három felelősségből állt: build-triggerelt Indexer, Qdrant és SQLite manifest tárolás, valamint tool-agnostic Retrieval API.
+- Egy csendben hibázó, elavult tudásbázist produkáló indexer rosszabb, mint ha nincs indexer egyáltalán.
+- A bizonyítástár, amely garantálja, hogy az index tükrözi a kódbázist, az, ahol a komplexitás nagy része él.
+- A verziókezelő már tudja, mi van indexelve milyen verzióban, ezért felmerül a kérdés: egyáltalán meg kell-e építeni a bizonyítástárat?
+:::lang
+:::section
+
 :::section intro
 
 :::lang en
