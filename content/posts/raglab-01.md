@@ -13,6 +13,23 @@ image: /assets/images/infographics/raglab-01-square.png
 og_image: /assets/images/infographics/raglab-01-og.png
 ---
 
+:::section takeaways
+:::lang en
+- RAG separates knowing from generating: the knowledge comes from your own documents, retrieved as context, not from the model's parameters.
+- The same embedding model must be used for indexing and querying; swapping it means re-indexing everything from scratch.
+- Vectors only make the knowledge base searchable: the language model never sees them, only the text of the retrieved chunks.
+- There is no general RAG, only model-specific RAG: chunk size, overlap and topK follow from the models you choose.
+- Instructing the model to answer exclusively from the provided context is what makes RAG auditable.
+:::lang
+:::lang hu
+- A RAG szétválasztja a tudást és a generálást: a tudás a saját dokumentumaidból jön, kontextusként lekérve, nem a modell paramétereiből.
+- Az indexeléskor és a lekérdezéskor ugyanazt az embedding modellt kell használni; a csere a teljes tudásbázis nulláról való újraindexelését jelenti.
+- A vektorok csak kereshetővé teszik a tudásbázist: a nyelvi modell soha nem lát vektort, csak a visszakeresett chunkok szövegét.
+- Nincs általános RAG, csak modell-specifikus RAG: a chunk méret, az átfedés és a topK a választott modellek következménye.
+- Az az utasítás, hogy a modell kizárólag a kapott kontextus alapján válaszoljon, teszi a RAG-ot auditálhatóvá.
+:::lang
+:::section
+
 :::section intro
 
 :::lang en

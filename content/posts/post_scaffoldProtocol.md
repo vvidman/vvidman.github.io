@@ -14,6 +14,23 @@ image: /assets/images/infographics/scaffold-protocol-the-ai-executes-you-decide-
 og_image: /assets/images/infographics/scaffold-protocol-the-ai-executes-you-decide-og.png
 ---
 
+:::section takeaways
+:::lang en
+- The human orchestrates and the AI executes exactly one defined task at a time; it doesn't plan or decide what runs next.
+- Scaffold Protocol is not a pipeline: the human decides when and whether each step runs.
+- Each step has its own YAML config and sees only what the orchestrator provides, because implicit assumptions are the hardest to catch.
+- The validator filters the certainly wrong outputs, while judging quality stays with the human.
+- Error-driven refinement sends the model the specific violation instead of a blind retry, and escalates to the human when its budget runs out.
+:::lang
+:::lang hu
+- Az ember orchestrál, az AI egyszerre pontosan egy meghatározott feladatot hajt végre; nem tervez, és nem dönti el, mi fut legközelebb.
+- A Scaffold Protocol nem pipeline: az ember dönti el, mikor és hogy lefut-e az adott lépés.
+- Minden lépésnek saját YAML configja van, és csak azt látja, amit az orchestrator megad neki, mert az implicit feltételezéseket a legnehezebb elkapni.
+- A validator a biztosan rossz outputokat szűri ki, a minőség megítélése pedig az embernél marad.
+- Az error-driven refinement a konkrét violationt küldi vissza a modellnek vak retry helyett, és ha kimerül a keret, az emberhez eszkalál.
+:::lang
+:::section
+
 :::section title
 :::lang en
 > The birth of an AI-powered development protocol - one that fits my obsession with control.

@@ -12,6 +12,23 @@ image: /assets/images/infographics/homelab-docker-server-square.png
 og_image: /assets/images/infographics/homelab-docker-server-og.png
 ---
 
+:::section takeaways
+:::lang en
+- An old machine with at least 4 GB RAM and an SSD, or WSL2, makes a personal Docker host without paying for cloud infrastructure.
+- The deploy workflow is identical on a dedicated Linux machine and on WSL2: same commands, same tools, same result.
+- An image travels by build, export, upload and load on the host, then a Portainer stack deploy or update.
+- Keep secrets out of the repository: create secret files on the host, reference them by path, and commit only a `secrets.example/` folder.
+- WSL2 as a host has trade-offs: it competes with Windows for RAM and goes down whenever the development machine does.
+:::lang
+:::lang hu
+- Egy legalább 4 GB RAM-mal és SSD-vel rendelkező régi gép vagy a WSL2 felhőinfrastruktúra nélkül is személyes Docker hosztot ad.
+- A deploy workflow dedikált Linux gépen és WSL2-n is azonos: ugyanazok a parancsok, ugyanazok az eszközök, ugyanaz az eredmény.
+- Az image útja: build, export, feltöltés és betöltés a hoszton, majd Portainer stack deploy vagy frissítés.
+- A titkok ne kerüljenek a repóba: hozd létre a titkos fájlokat a hoszton, fájlútvonallal hivatkozz rájuk, és csak egy `secrets.example/` mappát commitolj.
+- A WSL2 hosztnak kompromisszumai vannak: verseng a Windowsszal a RAM-ért, és leáll, ha a fejlesztői gép leáll.
+:::lang
+:::section
+
 :::section intro
 
 :::lang en

@@ -11,6 +11,23 @@ image: /assets/images/infographics/copilot-tier-agent-team-square.png
 og_image: /assets/images/infographics/copilot-tier-agent-team-og.png
 ---
 
+:::section takeaways
+:::lang en
+- Bind roles to tiers and tiers to models in one register, so replacing a model is a register update, not a rewrite.
+- Fusion picks a model per prompt at runtime; the team fixes roles to tiers in advance. They sit next to each other, not in competition.
+- A role is enforced by the tools its agent gets, not by its prompt: a checker without edit tools cannot "just fix" a bug.
+- The human approves the plan before execution, and risky steps need permission by name.
+- This is a designed template, not a measured result: a pilot has to measure cost and test the risks first.
+:::lang
+:::lang hu
+- A szerepeket szintekhez, a szinteket egyetlen regiszterben modellekhez kötjük, így a modellcsere regiszterfrissítés, nem újraírás.
+- A Fusion futás közben, promptonként választ modellt; a csapat előre köti a szerepeket szintekhez. Egymás mellett van a helyük, nem egymással szemben.
+- A szerepet az határozza meg, milyen eszközöket kap az agent, nem a prompt: szerkesztési eszköz nélküli checker nem tudja „csak megjavítani” a hibát.
+- Az ember a végrehajtás előtt jóváhagyja a tervet, a kockázatos lépésekhez pedig név szerinti engedély kell.
+- Ez egy megtervezett template, nem mért eredmény: egy pilotnak előbb mérnie kell a költséget, és ki kell próbálnia a kockázatokat.
+:::lang
+:::section
+
 :::section intro
 
 :::lang en

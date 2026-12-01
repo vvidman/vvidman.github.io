@@ -12,6 +12,23 @@ image: /assets/images/infographics/homelab-legacy-bios-square.png
 og_image: /assets/images/infographics/homelab-legacy-bios-og.png
 ---
 
+:::section takeaways
+:::lang en
+- Some older BIOSes in Legacy mode don't reliably boot from a GPT disk, even though GRUB, the MBR signature and `bios_grub` all look correct.
+- To confirm the trap, look for `Partition Table: gpt` with a 1 MB `bios_grub` partition and a valid `aa55` boot signature.
+- Re-running GRUB repair changes nothing: the problem is in the BIOS firmware, not the bootloader.
+- Ubuntu Server's Subiquity installer only creates GPT tables, while Debian's classic installer creates an MBR one in Legacy mode.
+- UEFI avoids the problem entirely, so try a BIOS firmware update before assuming UEFI USB boot won't work.
+:::lang
+:::lang hu
+- Egyes régebbi BIOS-ok Legacy módban nem bootolnak megbízhatóan GPT lemezről, bár a GRUB, az MBR szignatúra és a `bios_grub` is rendben látszik.
+- A csapda megerősítéséhez keresd a `Partition Table: gpt` kimenetet egy 1 MB-os `bios_grub` partícióval és érvényes `aa55` boot szignatúrával.
+- A GRUB javítás újrafuttatása nem változtat semmit: a probléma a BIOS firmware-ben van, nem a bootloaderben.
+- Az Ubuntu Server Subiquity telepítője kizárólag GPT táblát hoz létre, a Debian klasszikus telepítője viszont Legacy módban MBR táblát.
+- A UEFI teljesen elkerüli a problémát, ezért mielőtt feladod a UEFI USB bootot, próbálj BIOS firmware frissítést keresni.
+:::lang
+:::section
+
 :::section intro
 
 :::lang en
