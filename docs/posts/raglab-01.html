@@ -65,6 +65,25 @@ d.setAttribute('data-lang',l);d.setAttribute('lang',l);d.setAttribute('data-them
 <p class="post-lead"><span data-l="en">What I learned by building a RAG pipeline in .NET without a framework — every component written from scratch, every decision made consciously.</span><span data-l="hu">Amit egy RAG pipeline keretrendszer nélküli, .NET-ben történő felépítéséből tanultam — minden komponens az alapoktól megírva, minden döntés tudatosan meghozva.</span></p>
 <p class="post-meta">2026-04-05 · <span data-l="en">9 min read</span><span data-l="hu">8 perc olvasás</span> · EN / HU</p>
 </header>
+<aside class="takeaways" aria-label="Key takeaways">
+<p class="takeaways-label"><span data-l="en">Key takeaways</span><span data-l="hu">Főbb tanulságok</span></p>
+<div data-l="en"><ul>
+<li>RAG separates knowing from generating: the knowledge comes from your own documents, retrieved as context, not from the model's parameters.</li>
+<li>The same embedding model must be used for indexing and querying; swapping it means re-indexing everything from scratch.</li>
+<li>Vectors only make the knowledge base searchable: the language model never sees them, only the text of the retrieved chunks.</li>
+<li>There is no general RAG, only model-specific RAG: chunk size, overlap and topK follow from the models you choose.</li>
+<li>Instructing the model to answer exclusively from the provided context is what makes RAG auditable.</li>
+</ul>
+</div>
+<div data-l="hu"><ul>
+<li>A RAG szétválasztja a tudást és a generálást: a tudás a saját dokumentumaidból jön, kontextusként lekérve, nem a modell paramétereiből.</li>
+<li>Az indexeléskor és a lekérdezéskor ugyanazt az embedding modellt kell használni; a csere a teljes tudásbázis nulláról való újraindexelését jelenti.</li>
+<li>A vektorok csak kereshetővé teszik a tudásbázist: a nyelvi modell soha nem lát vektort, csak a visszakeresett chunkok szövegét.</li>
+<li>Nincs általános RAG, csak modell-specifikus RAG: a chunk méret, az átfedés és a topK a választott modellek következménye.</li>
+<li>Az az utasítás, hogy a modell kizárólag a kapott kontextus alapján válaszoljon, teszi a RAG-ot auditálhatóvá.</li>
+</ul>
+</div>
+</aside>
 <figure><img src="/assets/images/infographics/raglab-01-square.png" alt="Building a RAG Pipeline from Scratch — infographic" loading="lazy" width="1200" height="1200"></figure>
 <div class="prose" data-l="en">
 <section class="page-section" data-key="intro">
@@ -351,7 +370,7 @@ slice.Register(builder.Services, builder.Configuration);
 <p>© 2026 Viktor Vidman · <span data-l="en">built with a custom C# generator</span><span data-l="hu">saját C# generátorral építve</span></p>
 <nav aria-label="Footer">
 <a href="https://github.com/vvidman">github</a>
-<a href="https://www.linkedin.com/in/viktor-vidman-55a2a197/">linkedin</a>
+<a href="https://www.linkedin.com/in/viktor-vidman/">linkedin</a>
 <a href="/feed.xml">rss</a>
 </nav>
 </div>

@@ -71,6 +71,25 @@ d.setAttribute('data-lang',l);d.setAttribute('lang',l);d.setAttribute('data-them
 <p class="post-lead"><span data-l="en">No CI/CD. No build server. A local command, a docs/ folder, and a git push. Here&#39;s the full picture.</span><span data-l="hu">Nincs CI/CD. Nincs build szerver. Egy lokális parancs, egy docs/ mappa, és egy git push. Ez az egész.</span></p>
 <p class="post-meta">2026-03-03 · <span data-l="en">4 min read</span><span data-l="hu">3 perc olvasás</span> · EN / HU</p>
 </header>
+<aside class="takeaways" aria-label="Key takeaways">
+<p class="takeaways-label"><span data-l="en">Key takeaways</span><span data-l="hu">Főbb tanulságok</span></p>
+<div data-l="en"><ul>
+<li>The generator is one command, one pass and deterministic output: read config, parse the DSL, render, write to <code>docs/</code>.</li>
+<li>GitHub Pages serves the committed <code>docs/</code> folder directly, so no CI/CD or build server is needed.</li>
+<li>The <code>slug</code> field decides the output path, so the URL structure is explicit and author-controlled.</li>
+<li>The local preview serves exactly what GitHub Pages will: what you see locally is what ships.</li>
+<li>Publishing manually is deliberate: the friction is the review step, so every change is checked on desktop and mobile before the push.</li>
+</ul>
+</div>
+<div data-l="hu"><ul>
+<li>A generátor egyetlen parancs, egyetlen menet és determinisztikus kimenet: konfiguráció beolvasása, DSL parse, render, írás a <code>docs/</code> mappába.</li>
+<li>A GitHub Pages közvetlenül a commitolt <code>docs/</code> mappát szolgálja ki, ezért nincs szükség CI/CD-re vagy build szerverre.</li>
+<li>A <code>slug</code> mező határozza meg a kimeneti útvonalat, így az URL struktúra explicit és szerző által kontrollált.</li>
+<li>A lokális preview pontosan azt szolgálja ki, amit a GitHub Pages fog: amit lokálisan látsz, az kerül ki élesbe.</li>
+<li>A kézi publikálás szándékos: a súrlódás maga az ellenőrzési lépés, ezért minden változtatást push előtt asztalon és mobilon is átnézek.</li>
+</ul>
+</div>
+</aside>
 <figure><img src="/assets/images/infographics/generator-pipeline-to-github-pages-square.png" alt="The generator pipeline — from Markdown to GitHub Pages — infographic" loading="lazy" width="1200" height="1200"></figure>
 <div class="prose" data-l="en">
 <section class="page-section" data-key="title">
@@ -383,7 +402,7 @@ azt csinálja, amire ennek a blognak szüksége van. Ez a lényeg.</p>
 <p>© 2026 Viktor Vidman · <span data-l="en">built with a custom C# generator</span><span data-l="hu">saját C# generátorral építve</span></p>
 <nav aria-label="Footer">
 <a href="https://github.com/vvidman">github</a>
-<a href="https://www.linkedin.com/in/viktor-vidman-55a2a197/">linkedin</a>
+<a href="https://www.linkedin.com/in/viktor-vidman/">linkedin</a>
 <a href="/feed.xml">rss</a>
 </nav>
 </div>

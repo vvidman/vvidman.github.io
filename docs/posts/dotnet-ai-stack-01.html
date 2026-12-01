@@ -70,6 +70,25 @@ d.setAttribute('data-lang',l);d.setAttribute('lang',l);d.setAttribute('data-them
 <p class="post-lead"><span data-l="en">What I learned by wiring together LlamaSharp, Microsoft.Extensions.AI, and Semantic Kernel — and why the documentation does not tell the whole story.</span><span data-l="hu">Amit a LlamaSharp, a Microsoft.Extensions.AI és a Semantic Kernel összekötésével tanultam — és miért nem mond el mindent a dokumentáció.</span></p>
 <p class="post-meta">2026-05-10 · <span data-l="en">5 min read</span><span data-l="hu">4 perc olvasás</span> · EN / HU</p>
 </header>
+<aside class="takeaways" aria-label="Key takeaways">
+<p class="takeaways-label"><span data-l="en">Key takeaways</span><span data-l="hu">Főbb tanulságok</span></p>
+<div data-l="en"><ul>
+<li>The stack has three separate layers: <code>IChatClient</code> abstracts the provider, Semantic Kernel is the agent framework, LlamaSharp runs the model locally.</li>
+<li>Documentation describes the happy path: a non-existent <code>LLamaSharpChatClient</code> and a failing <code>AddKernel()</code> registration only surfaced when running the code.</li>
+<li>The M.E.AI middleware pipeline declares logging, telemetry and retry once for every LLM call, like ASP.NET Core middleware.</li>
+<li>Automatic function invocation lets the model trigger side effects without approval, which is why production needs HITL and guardrails.</li>
+<li>Short-term memory is just a <code>List&lt;ChatMessage&gt;</code> passed to every call; the model sees the whole history each time.</li>
+</ul>
+</div>
+<div data-l="hu"><ul>
+<li>A stacknek három különálló rétege van: az <code>IChatClient</code> elvonatkoztat a providertől, a Semantic Kernel az agent framework, a LlamaSharp pedig lokálisan futtatja a modellt.</li>
+<li>A dokumentáció a happy path-et írja le: a nem létező <code>LLamaSharpChatClient</code> és a hibás <code>AddKernel()</code> regisztráció csak a kód futtatásakor derült ki.</li>
+<li>Az M.E.AI middleware pipeline-ja a logginget, telemetriát és retry-t egyszer deklarálja minden LLM hívásra, akár az ASP.NET Core middleware.</li>
+<li>Az automatikus function invocation miatt a modell jóváhagyás nélkül tud mellékhatásokat kiváltani, ezért production-ben HITL és guardrails kell.</li>
+<li>A short-term memory csak egy <code>List&lt;ChatMessage&gt;</code>, amelyet minden hívásnak átadsz; a modell minden alkalommal a teljes előzményt látja.</li>
+</ul>
+</div>
+</aside>
 <figure><img src="/assets/images/infographics/dotnet-ai-stack-01-square.png" alt="Building the .NET AI Stack from First Principles — infographic" loading="lazy" width="1200" height="1200"></figure>
 <div class="prose" data-l="en">
 <section class="page-section" data-key="intro">
@@ -356,7 +375,7 @@ Console.CancelKeyPress += (_, e) =&gt; { e.Cancel = <span class="tk-kw">true</sp
 <p>© 2026 Viktor Vidman · <span data-l="en">built with a custom C# generator</span><span data-l="hu">saját C# generátorral építve</span></p>
 <nav aria-label="Footer">
 <a href="https://github.com/vvidman">github</a>
-<a href="https://www.linkedin.com/in/viktor-vidman-55a2a197/">linkedin</a>
+<a href="https://www.linkedin.com/in/viktor-vidman/">linkedin</a>
 <a href="/feed.xml">rss</a>
 </nav>
 </div>

@@ -65,6 +65,25 @@ d.setAttribute('data-lang',l);d.setAttribute('lang',l);d.setAttribute('data-them
 <p class="post-lead"><span data-l="en">How Scaffold Protocol keeps the human as orchestrator while using AI as a transformation engine — with a real validation layer and error-driven refinement.</span><span data-l="hu">Hogyan tartja a Scaffold Protocol az embert orchestratorként, miközben az AI transzformációs motorként dolgozik — valódi validációs réteggel és error-driven refinement-tel.</span></p>
 <p class="post-meta">2026-03-20 · <span data-l="en">7 min read</span><span data-l="hu">6 perc olvasás</span> · EN / HU</p>
 </header>
+<aside class="takeaways" aria-label="Key takeaways">
+<p class="takeaways-label"><span data-l="en">Key takeaways</span><span data-l="hu">Főbb tanulságok</span></p>
+<div data-l="en"><ul>
+<li>The human orchestrates and the AI executes exactly one defined task at a time; it doesn't plan or decide what runs next.</li>
+<li>Scaffold Protocol is not a pipeline: the human decides when and whether each step runs.</li>
+<li>Each step has its own YAML config and sees only what the orchestrator provides, because implicit assumptions are the hardest to catch.</li>
+<li>The validator filters the certainly wrong outputs, while judging quality stays with the human.</li>
+<li>Error-driven refinement sends the model the specific violation instead of a blind retry, and escalates to the human when its budget runs out.</li>
+</ul>
+</div>
+<div data-l="hu"><ul>
+<li>Az ember orchestrál, az AI egyszerre pontosan egy meghatározott feladatot hajt végre; nem tervez, és nem dönti el, mi fut legközelebb.</li>
+<li>A Scaffold Protocol nem pipeline: az ember dönti el, mikor és hogy lefut-e az adott lépés.</li>
+<li>Minden lépésnek saját YAML configja van, és csak azt látja, amit az orchestrator megad neki, mert az implicit feltételezéseket a legnehezebb elkapni.</li>
+<li>A validator a biztosan rossz outputokat szűri ki, a minőség megítélése pedig az embernél marad.</li>
+<li>Az error-driven refinement a konkrét violationt küldi vissza a modellnek vak retry helyett, és ha kimerül a keret, az emberhez eszkalál.</li>
+</ul>
+</div>
+</aside>
 <figure><img src="/assets/images/infographics/scaffold-protocol-the-ai-executes-you-decide-square.png" alt="The AI Executes. You Decide. — infographic" loading="lazy" width="1200" height="1200"></figure>
 <div class="prose" data-l="en">
 <section class="page-section" data-key="title">
@@ -451,7 +470,7 @@ Refinement prompt injected:
 <p>© 2026 Viktor Vidman · <span data-l="en">built with a custom C# generator</span><span data-l="hu">saját C# generátorral építve</span></p>
 <nav aria-label="Footer">
 <a href="https://github.com/vvidman">github</a>
-<a href="https://www.linkedin.com/in/viktor-vidman-55a2a197/">linkedin</a>
+<a href="https://www.linkedin.com/in/viktor-vidman/">linkedin</a>
 <a href="/feed.xml">rss</a>
 </nav>
 </div>

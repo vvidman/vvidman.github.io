@@ -65,6 +65,25 @@ d.setAttribute('data-lang',l);d.setAttribute('lang',l);d.setAttribute('data-them
 <p class="post-lead"><span data-l="en">How to turn a model tier map into a model-independent agent team in GitHub Copilot: roles bound to tiers, tiers bound to models in one register, and where Copilot Fusion fits next to it.</span><span data-l="hu">Hogyan lesz egy modell-szinttérképből modellfüggetlen agent-csapat GitHub Copilotban: a szerepek szintekhez, a szintek egyetlen regiszterben modellekhez kötve, és hol a helye mellette a Copilot Fusionnek.</span></p>
 <p class="post-meta">2026-11-25 · <span data-l="en">9 min read</span><span data-l="hu">8 perc olvasás</span> · EN / HU</p>
 </header>
+<aside class="takeaways" aria-label="Key takeaways">
+<p class="takeaways-label"><span data-l="en">Key takeaways</span><span data-l="hu">Főbb tanulságok</span></p>
+<div data-l="en"><ul>
+<li>Bind roles to tiers and tiers to models in one register, so replacing a model is a register update, not a rewrite.</li>
+<li>Fusion picks a model per prompt at runtime; the team fixes roles to tiers in advance. They sit next to each other, not in competition.</li>
+<li>A role is enforced by the tools its agent gets, not by its prompt: a checker without edit tools cannot &quot;just fix&quot; a bug.</li>
+<li>The human approves the plan before execution, and risky steps need permission by name.</li>
+<li>This is a designed template, not a measured result: a pilot has to measure cost and test the risks first.</li>
+</ul>
+</div>
+<div data-l="hu"><ul>
+<li>A szerepeket szintekhez, a szinteket egyetlen regiszterben modellekhez kötjük, így a modellcsere regiszterfrissítés, nem újraírás.</li>
+<li>A Fusion futás közben, promptonként választ modellt; a csapat előre köti a szerepeket szintekhez. Egymás mellett van a helyük, nem egymással szemben.</li>
+<li>A szerepet az határozza meg, milyen eszközöket kap az agent, nem a prompt: szerkesztési eszköz nélküli checker nem tudja „csak megjavítani” a hibát.</li>
+<li>Az ember a végrehajtás előtt jóváhagyja a tervet, a kockázatos lépésekhez pedig név szerinti engedély kell.</li>
+<li>Ez egy megtervezett template, nem mért eredmény: egy pilotnak előbb mérnie kell a költséget, és ki kell próbálnia a kockázatokat.</li>
+</ul>
+</div>
+</aside>
 <figure><img src="/assets/images/infographics/copilot-tier-agent-team-square.png" alt="From Tier Map to Agent Team in GitHub Copilot — infographic" loading="lazy" width="1200" height="1200"></figure>
 <div class="prose" data-l="en">
 <section class="page-section" data-key="intro">
@@ -439,7 +458,7 @@ d.setAttribute('data-lang',l);d.setAttribute('lang',l);d.setAttribute('data-them
 <p>© 2026 Viktor Vidman · <span data-l="en">built with a custom C# generator</span><span data-l="hu">saját C# generátorral építve</span></p>
 <nav aria-label="Footer">
 <a href="https://github.com/vvidman">github</a>
-<a href="https://www.linkedin.com/in/viktor-vidman-55a2a197/">linkedin</a>
+<a href="https://www.linkedin.com/in/viktor-vidman/">linkedin</a>
 <a href="/feed.xml">rss</a>
 </nav>
 </div>
