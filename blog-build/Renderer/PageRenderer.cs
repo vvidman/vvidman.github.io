@@ -27,7 +27,7 @@ public static class PageRenderer
         foreach (var lang in languages)
         {
             var sb = new StringBuilder();
-            foreach (var section in doc.Sections)
+            foreach (var section in doc.Sections.Where(s => s.Key != PostChromeRenderer.TakeawaysKey))
                 sb.AppendLine(SectionRenderer.RenderForLanguage(section, lang));
 
             // {{ }} inside rendered content must never look like template syntax.
@@ -47,6 +47,7 @@ public static class PageRenderer
 
         vars["layout_class"] = series is not null ? "post-layout has-series" : isPost ? "post-layout" : "page-layout";
         vars["post_header"]  = PostChromeRenderer.Header(doc, series, Minutes(doc, "en"), Minutes(doc, "hu"));
+        vars["takeaways"]    = PostChromeRenderer.Takeaways(doc);
         vars["series_tree"]  = PostChromeRenderer.SeriesTree(series);
         vars["figure"]       = PostChromeRenderer.Figure(doc);
         vars["pager"]        = PostChromeRenderer.Pager(series);
@@ -79,6 +80,7 @@ public static class PageRenderer
 
     internal static int Minutes(PageDocument doc, string lang) =>
         ReadingTime.Minutes(string.Join("\n\n", doc.Sections
+            .Where(s => s.Key != PostChromeRenderer.TakeawaysKey)
             .Select(s => SectionRenderer.ResolveBlock(s, lang)?.Markdown)
             .Where(md => md is not null)));
 
@@ -123,7 +125,7 @@ public static class PageRenderer
     /// Escapes the double-brace sequences in rendered HTML content so they can never be
     /// mistaken for template placeholders. Browsers render the entities as the braces.
     /// </summary>
-    private static string EscapeTemplateLiterals(string renderedHtml)
+    internal static string EscapeTemplateLiterals(string renderedHtml)
         => renderedHtml
             .Replace("{{", "&#123;&#123;")
             .Replace("}}", "&#125;&#125;");

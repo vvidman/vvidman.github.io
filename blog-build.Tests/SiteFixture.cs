@@ -47,3 +47,6 @@ public sealed class MixedTopicSiteFixture()
 
 public sealed class OneTopicSiteFixture()
     : SiteFixture(Path.Combine(TestPaths.RepoRoot, "blog-build.Tests", "Fixtures", "onetopic"));
+
+public sealed class TakeawaysSiteFixture()
+    : SiteFixture(Path.Combine(TestPaths.RepoRoot, "blog-build.Tests", "Fixtures", "takeaways"));

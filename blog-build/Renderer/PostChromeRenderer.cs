@@ -6,6 +6,9 @@ namespace VVidman.BlogBuild.Renderers;
 /// <summary>Markup around the article body: header block, series tree, pager, figure.</summary>
 public static class PostChromeRenderer
 {
+    /// <summary>Reserved section key: rendered in the post header area, never in the prose.</summary>
+    public const string TakeawaysKey = "takeaways";
+
     public static bool IsPost(PageDocument doc) =>
         doc.Metadata.Slug.StartsWith("posts/", StringComparison.OrdinalIgnoreCase);
 
@@ -84,6 +87,25 @@ public static class PostChromeRenderer
     {
         var label = I18n.Label(labelKey);
         return $"<a href=\"{Urls.Path(target.Metadata.Slug)}\" rel=\"{rel}\"><span class=\"dir\">{before}{label}{after}</span>{I18n.Text(target.Metadata.Title, target.Metadata.TitleHu)}</a>\n";
+    }
+
+    public static string Takeaways(PageDocument doc)
+    {
+        var section = doc.Sections.FirstOrDefault(s => s.Key == TakeawaysKey);
+        if (section is null)
+            return string.Empty;
+
+        string Block(string lang)
+        {
+            var block = SectionRenderer.ResolveBlock(section, lang);
+            return block is null ? string.Empty : PageRenderer.EscapeTemplateLiterals(MarkdownRenderer.Render(block.Markdown));
+        }
+
+        return "<aside class=\"takeaways\" aria-label=\"Key takeaways\">\n" +
+               $"<p class=\"takeaways-label\">{I18n.Label("takeaways")}</p>\n" +
+               $"<div data-l=\"en\">{Block("en")}</div>\n" +
+               $"<div data-l=\"hu\">{Block("hu")}</div>\n" +
+               "</aside>";
     }
 
     public static string Figure(PageDocument doc)

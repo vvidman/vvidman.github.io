@@ -1,14 +1,16 @@
 using System.Text.RegularExpressions;
 using VVidman.BlogBuild;
+using VVidman.BlogBuild.Renderers;
 
 namespace BlogBuild.Tests;
 
-public class PageRenderingTests : IClassFixture<SiteFixture>, IClassFixture<NoHuSiteFixture>
+public class PageRenderingTests : IClassFixture<SiteFixture>, IClassFixture<NoHuSiteFixture>, IClassFixture<TakeawaysSiteFixture>
 {
     private readonly SiteFixture _site;
     private readonly NoHuSiteFixture _noHu;
+    private readonly TakeawaysSiteFixture _tk;
 
-    public PageRenderingTests(SiteFixture site, NoHuSiteFixture noHu) { _site = site; _noHu = noHu; }
+    public PageRenderingTests(SiteFixture site, NoHuSiteFixture noHu, TakeawaysSiteFixture tk) { _site = site; _noHu = noHu; _tk = tk; }
 
     [Fact]
     public void Real_content_builds_without_errors() => Assert.True(_site.Report.Errors == 0, _site.Log);
@@ -112,5 +114,63 @@ public class PageRenderingTests : IClassFixture<SiteFixture>, IClassFixture<NoHu
             if (html.Contains("http-equiv=\"refresh\"")) continue; // redirect stubs have no content
             Assert.True(Regex.Matches(html, "<h1[ >]").Count >= 1, file);
         }
+    }
+
+    [Fact]
+    public void Takeaways_box_renders_before_figure()
+    {
+        var html = _tk.Read("posts/tk-both.html");
+        var box = html.IndexOf("class=\"takeaways\"", StringComparison.Ordinal);
+        Assert.True(box > html.IndexOf("post-head", StringComparison.Ordinal));
+        Assert.True(box < html.IndexOf("<figure", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Takeaways_not_duplicated_in_prose()
+    {
+        var html = _tk.Read("posts/tk-both.html");
+        Assert.DoesNotContain("data-key=\"takeaways\"", html);
+        Assert.Equal(1, Regex.Matches(html, "First <strong>takeaway</strong>").Count);
+    }
+
+    [Fact]
+    public void Takeaways_has_both_languages_and_label()
+    {
+        var html = _tk.Read("posts/tk-both.html");
+        var box = html.Substring(html.IndexOf("<aside class=\"takeaways\"", StringComparison.Ordinal));
+        box = box.Substring(0, box.IndexOf("</aside>", StringComparison.Ordinal));
+        Assert.Contains("data-l=\"en\"", box);
+        Assert.Contains("data-l=\"hu\"", box);
+        Assert.Contains("Key takeaways", box);
+        Assert.Contains("Főbb tanulságok", box);
+        Assert.Contains("Első tanulság.", box);
+        Assert.Contains("&#123;&#123;literal&#125;&#125;", box);
+    }
+
+    [Fact]
+    public void Takeaways_missing_hu_falls_back_to_en()
+    {
+        var html = _tk.Read("posts/tk-enonly.html");
+        var box = html.Substring(html.IndexOf("<aside class=\"takeaways\"", StringComparison.Ordinal));
+        var hu = box.Substring(box.IndexOf("<div data-l=\"hu\">", StringComparison.Ordinal));
+        Assert.Contains("Only English one.", hu.Substring(0, hu.IndexOf("</aside>", StringComparison.Ordinal)));
+    }
+
+    [Fact]
+    public void Post_without_takeaways_has_no_box()
+    {
+        var html = _tk.Read("posts/tk-none.html");
+        Assert.DoesNotContain("takeaways", html);
+        Assert.DoesNotContain("<aside", html);
+    }
+
+    [Fact]
+    public void Reading_time_ignores_takeaways()
+    {
+        var withBox = MarkdownDslParser.Parse(Path.Combine(TestPaths.RepoRoot, "blog-build.Tests", "Fixtures", "takeaways", "posts", "both.md"));
+        var body = new VVidman.BlogBuild.Models.PageDocument { Metadata = withBox.Metadata };
+        foreach (var s in withBox.Sections.Where(s => s.Key != "takeaways")) body.AddSection(s);
+        foreach (var lang in new[] { "en", "hu" })
+            Assert.Equal(PageRenderer.Minutes(body, lang), PageRenderer.Minutes(withBox, lang));
     }
 }

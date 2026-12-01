@@ -11,6 +11,7 @@ public static class I18n
         ["min_read"]     = ("min read", "perc olvasás"),
         ["previous"]     = ("Previous", "Előző"),
         ["next"]         = ("Next", "Következő"),
+        ["takeaways"]    = ("Key takeaways", "Főbb tanulságok"),
         ["copy"]         = ("Copy", "Másolás"),
     };
 
