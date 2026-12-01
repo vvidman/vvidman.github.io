@@ -90,7 +90,7 @@ public static class PageRenderer
         ["url"] = Urls.Origin,
         ["jobTitle"] = "Software Architect",
         ["knowsAbout"] = new[] { "C#", ".NET", "Software Architecture", "AI-Augmented Engineering", "LLM Infrastructure", "Retrieval-Augmented Generation", "Human-in-the-Loop Workflows" },
-        ["sameAs"] = new[] { "https://github.com/vvidman", "https://www.linkedin.com/in/viktor-vidman-55a2a197" },
+        ["sameAs"] = new[] { "https://github.com/vvidman", "https://www.linkedin.com/in/viktor-vidman" },
     });
 
     private static string JsonLd(PageDocument doc, string ogImage)
