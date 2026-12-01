@@ -14,6 +14,23 @@ image: /assets/images/infographics/chaosforge-closing-the-loop-square.png
 og_image: /assets/images/infographics/chaosforge-closing-the-loop-og.png
 ---
 
+:::section takeaways
+:::lang en
+- When planning and implementation sit in two AI systems, the loop breaks on the way back: the planner never learns what was actually built.
+- Three gaps cause the drift: no structured handoff back, no living record of what was built, and decisions that never reach the docs.
+- After each task the implementation agent writes one review file: decisions, deviations, open questions and proposed doc updates.
+- `docs/progress/` records the ground truth of what was built, and one additive file per branch makes merge conflicts structurally impossible.
+- Keep context cheap: CLAUDE.md holds behavior rather than knowledge, and docs and ADRs are loaded on demand.
+:::lang
+:::lang hu
+- Ha a tervezés és az implementáció két AI rendszerben zajlik, a hurok a visszirányban szakad meg: a tervező sosem tudja meg, mi épült meg valójában.
+- Három rés okozza a sodródást: nincs strukturált visszacsatolás, nincs élő nyilvántartás a megépítettről, és a döntések nem jutnak vissza a dokumentációba.
+- Minden task után az implementációs ágens egyetlen review fájlt ír: döntések, eltérések, nyitott kérdések és javasolt doc-frissítések.
+- A `docs/progress/` a megépített valóságot rögzíti, a branch-enkénti, csak addíciós fájlok miatt pedig a merge conflict strukturálisan lehetetlen.
+- A kontextus olcsó marad: a CLAUDE.md viselkedést tartalmaz, nem tudást, a doc-ok és az ADR-ek pedig igény szerint töltődnek be.
+:::lang
+:::section
+
 :::section intro
 
 :::lang en

@@ -14,6 +14,23 @@ image: /assets/images/infographics/chaosforge-let-go-of-the-reins-square.png
 og_image: /assets/images/infographics/chaosforge-let-go-of-the-reins-og.png
 ---
 
+:::section takeaways
+:::lang en
+- A validation layer that enforces judgments only the human can make loops endlessly without making progress.
+- ChaosForge swaps the tightly controlled single-agent pipeline for a parallel multi-agent team, with human review at the right moments.
+- The human acts as judge at three revision gates: accept, edit and accept, or reject.
+- Editing at a gate is a strategic decision: one URS change ripples through the SRS, the tasks and the sprint plan.
+- There is no automatic pipeline: errors accumulate in automated chains, so human gates keep every phase on reviewed ground.
+:::lang
+:::lang hu
+- Az a validációs réteg, amely olyasmit kényszerít ki, amit csak az ember tud megítélni, haladás nélkül kering a végtelenségig.
+- A ChaosForge a szorosan kontrollált single-agent pipeline helyett párhuzamos multi-agent csapatot használ, emberi revízióval a megfelelő pillanatokban.
+- Az ember bíróként dönt három revíziós kapunál: elfogad, szerkeszt és elfogad, vagy visszadob.
+- A kapunál végzett szerkesztés stratégiai döntés: egyetlen URS-módosítás végiggyűrűzik az SRS-en, a taskokon és a sprint terven.
+- Nincs automatikus pipeline: a hibák felhalmozódnak az automatikus láncokban, ezért az emberi kapuk reviewzott alapon tartanak minden fázist.
+:::lang
+:::section
+
 :::section intro
 
 :::lang en
