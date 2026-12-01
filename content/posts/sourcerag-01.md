@@ -22,7 +22,7 @@ og_image: /assets/images/infographics/sourcerag-01-og.png
 - This is a concept project: whether removing the proof store duplication makes the system simpler to operate is what the implementation will answer.
 :::lang
 :::lang hu
-- A hagyományos RAG proof adatbázisa egy leszármaztatott másolat, amely attól a pillanattól eltér a repositoryból, hogy valaki pusholunk egy commitot.
+- A hagyományos RAG proof adatbázisa egy leszármaztatott másolat, amely attól a pillanattól eltér a repositorytól, hogy valaki pushol egy commitot.
 - A SourceRAG magát a VCS-t használja proof tárként: semmiféle forrástartalom nem kerül a repositoryn kívülre.
 - Minden válasz egy konkrét revízióra, annak szerzőjére és a változást magyarázó commit üzenetre vezethető vissza.
 - A VCS (Git vagy SVN) és az embedding provider (lokális vagy API) runtime-on konfigurálható, kódmódosítás nélkül.
@@ -82,7 +82,7 @@ A kódbázis feletti hagyományos RAG nagyjából így néz ki:
 3. A chunkokat embedeljük és a vektortárba írjuk
 4. Lekérdezéskor szövegcsomagok jönnek vissza — leválasztva az eredetüktől
 
-A proof adatbázis teszi az eredményeket auditálhatóvá. Egy találatot vissza lehet vezetni egy sorra, és az a sor megmondja, melyik fájlból származik és mikor lett indexelve. A probléma az, hogy az adatbázis egy pillanatkép — azonnal eltér a repositorytól, amint valaki pusholunk egy commitot. Inkrementális indexelés, újraszinkronizálási logika és séma-migrációk szükségesek ahhoz, hogy aktuális maradjon.
+A proof adatbázis teszi az eredményeket auditálhatóvá. Egy találatot vissza lehet vezetni egy sorra, és az a sor megmondja, melyik fájlból származik és mikor lett indexelve. A probléma az, hogy az adatbázis egy pillanatkép — azonnal eltér a repositorytól, amint valaki pushol egy commitot. Inkrementális indexelés, újraszinkronizálási logika és séma-migrációk szükségesek ahhoz, hogy aktuális maradjon.
 
 A tartalom maga viszont még mindig a repositoryban él. Az adatbázis egy leszármaztatott. Egy olyan dolog leszármaztatott másolatát tartjuk fenn, amely már létezik és már verziózott.
 :::lang
