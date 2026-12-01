@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using VVidman.BlogBuild;
 using VVidman.BlogBuild.Models;
+using VVidman.BlogBuild.Renderers;
 
 namespace BlogBuild.Tests;
 
@@ -99,5 +100,53 @@ public class ContentRulesTests : IClassFixture<SiteFixture>
             .Where(p => !string.IsNullOrWhiteSpace(p.Meta.Description) && string.IsNullOrWhiteSpace(p.Meta.DescriptionHu))
             .Select(p => p.File).ToList();
         Assert.True(bad.Count == 0, "Missing description_hu: " + string.Join(", ", bad));
+    }
+
+    private const int TakeawaysMinMinutes = 3;
+
+    private static IEnumerable<(string File, string Lang, string Markdown)> TakeawayBlocks() =>
+        Posts().SelectMany(p => p.Doc.Sections.Where(s => s.Key == "takeaways")
+            .SelectMany(s => s.Languages.Values.Select(b => (p.File, b.Language, b.Markdown))));
+
+    private static List<string> NonEmptyLines(string markdown) =>
+        markdown.Split('\n').Select(l => l.TrimEnd('\r')).Where(l => l.Trim().Length > 0).ToList();
+
+    [Fact]
+    public void Long_posts_have_takeaways()
+    {
+        var bad = Posts()
+            .Select(p => (p.File, Minutes: PageRenderer.Minutes(p.Doc, "en"), Has: p.Doc.Sections.Any(s => s.Key == PostChromeRenderer.TakeawaysKey)))
+            .Where(p => p.Minutes > TakeawaysMinMinutes && !p.Has)
+            .Select(p => $"{p.File} ({p.Minutes} min)").ToList();
+        Assert.True(bad.Count == 0, $"Posts over {TakeawaysMinMinutes} min without a 'takeaways' section: " + string.Join(", ", bad));
+    }
+
+    [Fact]
+    public void Takeaways_have_3_to_5_bullets()
+    {
+        var bad = TakeawayBlocks()
+            .Select(b => (b.File, b.Lang, Count: NonEmptyLines(b.Markdown).Count(l => l.StartsWith("- "))))
+            .Where(b => b.Count < 3 || b.Count > 5)
+            .Select(b => $"{b.File} [{b.Lang}] has {b.Count}").ToList();
+        Assert.True(bad.Count == 0, "Takeaways need 3-5 bullets: " + string.Join(", ", bad));
+    }
+
+    [Fact]
+    public void Takeaways_bullet_counts_match()
+    {
+        var bad = TakeawayBlocks().GroupBy(b => b.File)
+            .Select(g => (File: g.Key, Counts: g.Select(b => NonEmptyLines(b.Markdown).Count(l => l.StartsWith("- "))).Distinct().ToList()))
+            .Where(g => g.Counts.Count > 1)
+            .Select(g => g.File).ToList();
+        Assert.True(bad.Count == 0, "EN/HU takeaway counts differ: " + string.Join(", ", bad));
+    }
+
+    [Fact]
+    public void Takeaways_contain_only_a_flat_list()
+    {
+        var bad = TakeawayBlocks()
+            .Where(b => NonEmptyLines(b.Markdown).Any(l => !l.StartsWith("- ")))
+            .Select(b => $"{b.File} [{b.Lang}]").ToList();
+        Assert.True(bad.Count == 0, "Takeaways must be plain '- ' bullets only: " + string.Join(", ", bad));
     }
 }
