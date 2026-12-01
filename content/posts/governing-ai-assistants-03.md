@@ -13,6 +13,23 @@ image: /assets/images/infographics/governing-ai-assistants-03-model-register-squ
 og_image: /assets/images/infographics/governing-ai-assistants-03-model-register-og.png
 ---
 
+:::section takeaways
+:::lang en
+- A register that isn't maintained is worse than none: developers stop reading it after the first stale recommendation.
+- Keep the register to one table where every row has a status, an owner, a reason, evidence and a next-review date.
+- A model moves through five states and never skips from candidate straight to default.
+- A monthly review and an event-triggered review for vendor announcements protect each other.
+- Handle every retirement the same way, with a named successor and a migration window, and never change a default silently.
+:::lang
+:::lang hu
+- A karbantartatlan regiszter rosszabb, mint ha nem is lenne: az első elavult ajánlás után a fejlesztők nem olvassák tovább.
+- A regiszter maradjon egyetlen táblázat, amelyben minden sornak van állapota, gazdája, indoklása, bizonyítéka és következő felülvizsgálati dátuma.
+- Egy modell öt állapoton megy át, és soha nem ugrik jelöltből egyenesen alapértelmezetté.
+- A havi felülvizsgálat és a gyártói bejelentések által indított eseményvezérelt felülvizsgálat védi egymást.
+- Minden kivezetést ugyanúgy kezelj, kijelölt utóddal és átállási időszakkal, az alapértelmezett modellt pedig soha ne cseréld csendben.
+:::lang
+:::section
+
 :::section intro
 
 :::lang en

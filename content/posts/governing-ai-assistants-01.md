@@ -13,6 +13,23 @@ image: /assets/images/infographics/governing-ai-assistants-01-model-tiers-square
 og_image: /assets/images/infographics/governing-ai-assistants-01-model-tiers-og.png
 ---
 
+:::section takeaways
+:::lang en
+- Tier models by class of work, not by model name: models move between tiers, the tiers stay stable.
+- "Free for all" and "one size fits all" skip the same step: matching the model to the kind of work.
+- Each tier gets one default and at most two alternatives, and the limit forces the question of what a new model replaces.
+- Start with one organisation-wide tier map and split only when a team can name the class of work it gets wrong.
+- Reference tiers instead of model names in shared material, and publish the reasoning behind every slot.
+:::lang
+:::lang hu
+- A modelleket munkatípus szerint sorold szintekbe, ne modellnév szerint: a modellek vándorolnak a szintek között, a szintek stabilak maradnak.
+- A „mindenki azt használ, amit akar” és a „mindenkinek ugyanaz” ugyanazt a lépést hagyja ki: a modell hozzáillesztését a munka típusához.
+- Minden szint egy alapértelmezett és legfeljebb két alternatív modellt kap, a korlát pedig kikényszeríti a kérdést: melyiket váltja le az új?
+- Kezdd egyetlen, szervezeti szintű szinttérképpel, és csak akkor válaszd szét, ha egy csapat megnevezi a munkatípust, amit a közös térkép rosszul kezel.
+- A közös anyagokban szintekre hivatkozz modellnevek helyett, és tedd közzé az indoklást minden helyhez.
+:::lang
+:::section
+
 :::section intro
 
 :::lang en

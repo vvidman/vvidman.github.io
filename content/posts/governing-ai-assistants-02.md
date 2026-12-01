@@ -13,6 +13,23 @@ image: /assets/images/infographics/governing-ai-assistants-02-choosing-models-sq
 og_image: /assets/images/infographics/governing-ai-assistants-02-choosing-models-og.png
 ---
 
+:::section takeaways
+:::lang en
+- Not deciding is not neutral: if the organisation doesn't decide, every developer decides alone.
+- Use public benchmarks to shortlist and to exclude clearly weaker models, never to separate two close candidates.
+- Capability is one of five criteria; cost, latency, context and lifecycle risk also decide who gets a slot.
+- A time-boxed trial of two to four weeks on real work, ending in a decision, beats a long debate.
+- Grow an eval library by turning every disputed decision into a test case, and write each decision down.
+:::lang
+:::lang hu
+- A döntés elhalasztása nem semleges: ha a szervezet nem dönt, minden fejlesztő egyedül dönt.
+- A publikus benchmarkokat rövid lista készítésére és az egyértelműen gyengébb modellek kiszűrésére használd, két közeli jelölt közti döntésre soha.
+- A képesség az öt szempont egyike; a költség, a késleltetés, a kontextus és az életciklus-kockázat is eldönti, ki kap helyet.
+- Egy két-négy hetes, időkorlátos próba valódi munkán, amely döntéssel zárul, többet ér egy hosszú vitánál.
+- Az eval-könyvtárat úgy építsd, hogy minden vitatott döntésből teszteset lesz, és minden döntést írj le.
+:::lang
+:::section
+
 :::section intro
 
 :::lang en
